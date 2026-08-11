@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Lịch thăm Sư phụ</title>
-  <link rel="stylesheet" href="styles.css?v=20260811-2" />
+  <link rel="stylesheet" href="styles.css?v=20260811-3" />
 </head>
 <body>
   <main class="app-shell">
@@ -74,12 +74,17 @@
           <p class="hint">Hiển thị 2 tuần song song mỗi lần.</p>
         </div>
       </div>
-      <div class="person-day-summary">
-        <strong>Số ngày mỗi người đã đăng ký · toàn bộ lịch</strong>
-        <div id="personDayCounts" class="person-day-counts" aria-live="polite"></div>
-      </div>
       <div class="overview-controls"><button id="prevOverviewWeeks" class="ghost" type="button">← 2 tuần trước</button><button id="nextOverviewWeeks" class="ghost" type="button">2 tuần sau →</button></div>
       <div id="dailyOverview" class="daily-overview"></div>
+    </section>
+    <section class="card person-day-summary">
+      <div class="section-head compact">
+        <div>
+          <h3>Số ngày mỗi người đã đăng ký</h3>
+          <p class="hint">Toàn bộ lịch · Sắp xếp A–Z</p>
+        </div>
+      </div>
+      <div id="personDayCounts" class="person-day-counts" aria-live="polite"></div>
     </section>
     <footer class="sheet-footer"><a href="https://docs.google.com/spreadsheets/d/1j-16zKVZ3gXSCx_N8CXXIIbgkLOeEQ3ad5XMxA3rZmU/edit?gid=202662986#gid=202662986" target="_blank" rel="noopener noreferrer">Sheet</a></footer>
     <div id="dayOverlay" class="day-overlay" aria-hidden="true">

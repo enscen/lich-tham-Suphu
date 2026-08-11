@@ -137,14 +137,17 @@ h3 { margin: 0 0 14px; }
 .overview-card { margin-top: 18px; }
 .section-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 14px; }
 .section-head h3 { margin-bottom: 4px; }
-.person-day-summary { display: grid; gap: 8px; margin-bottom: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: #fffaf1; }
-.person-day-summary > strong { color: var(--ink); font-size: 13px; }
-.person-day-counts { overflow: hidden; border: 1px solid #dec39f; border-radius: 12px; background: white; }
+.person-day-summary { margin-top: 18px; }
+.person-day-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.person-day-table-wrap { overflow: hidden; border: 2px solid #8d4b25; border-radius: 16px; background: white; }
+.person-day-table-wrap:nth-child(2) { border-color: #526d5b; }
 .person-day-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .person-day-table th, .person-day-table td { padding: 9px 11px; border-bottom: 1px solid #ead9c3; text-align: left; }
-.person-day-table th { background: #efdcc2; color: var(--ink); font-weight: 900; }
+.person-day-table th { background: #8d4b25; color: white; font-weight: 900; }
+.person-day-table-wrap:nth-child(2) .person-day-table th { background: #526d5b; }
 .person-day-table th:last-child, .person-day-table td:last-child { width: 90px; text-align: right; white-space: nowrap; }
 .person-day-table tbody tr:nth-child(even) { background: #fffaf2; }
+.person-day-table-wrap:nth-child(2) .person-day-table tbody tr:nth-child(even) { background: #edf3ed; }
 .person-day-table tbody tr:last-child td { border-bottom: 0; }
 .person-day-table td strong { color: var(--brand); }
 .person-day-count-empty { color: var(--muted); font-size: 12px; }
@@ -335,7 +338,7 @@ h3 { margin: 0 0 14px; }
   .time-chip { gap: 3px; }
   .time-chip button { padding: 6px; font-size: 9px; }
 }
-@media (max-width: 900px) { .daily-overview { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .daily-overview, .person-day-counts { grid-template-columns: 1fr; } }
 .sheet-footer { display: flex; justify-content: center; padding: 18px 0 2px; }
 .sheet-footer a { display: inline-flex; align-items: center; justify-content: center; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,250,241,.8); color: var(--muted); font-size: 12px; font-weight: 800; text-decoration: none; }
 .sheet-footer a:hover { border-color: var(--brand); color: var(--brand); }

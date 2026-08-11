@@ -630,9 +630,15 @@ function renderLists() {
   const counter = $("#personDayCounts");
   if (!counter) return;
   const counts = registrationDayCounts();
-  counter.innerHTML = counts.length
-    ? `<table class="person-day-table"><thead><tr><th>Họ tên</th><th>Số ngày</th></tr></thead><tbody>${counts.map((person) => `<tr><td>${person.name}</td><td><strong>${person.days} ngày</strong></td></tr>`).join("")}</tbody></table>`
-    : '<span class="person-day-count-empty">Chưa có đăng ký.</span>';
+  if (!counts.length) {
+    counter.innerHTML = '<span class="person-day-count-empty">Chưa có đăng ký.</span>';
+    return;
+  }
+  const middle = Math.ceil(counts.length / 2);
+  counter.innerHTML = [counts.slice(0, middle), counts.slice(middle)]
+    .filter((people) => people.length)
+    .map((people) => `<div class="person-day-table-wrap"><table class="person-day-table"><thead><tr><th>Họ tên</th><th>Số ngày</th></tr></thead><tbody>${people.map((person) => `<tr><td>${person.name}</td><td><strong>${person.days} ngày</strong></td></tr>`).join("")}</tbody></table></div>`)
+    .join("");
 }
 
 function renderTips() {}
