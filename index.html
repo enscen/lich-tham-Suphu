@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Lịch thăm Sư phụ</title>
-  <link rel="stylesheet" href="styles.css?v=20260717-3" />
+  <link rel="stylesheet" href="styles.css?v=20260811-1" />
 </head>
 <body>
   <main class="app-shell">
@@ -73,6 +73,10 @@
           <h3>Bảng tổng hợp theo tuần</h3>
           <p class="hint">Hiển thị 2 tuần song song mỗi lần.</p>
         </div>
+      </div>
+      <div class="person-day-summary">
+        <strong>Số ngày mỗi người đã đăng ký · toàn bộ lịch</strong>
+        <div id="personDayCounts" class="person-day-counts" aria-live="polite"></div>
       </div>
       <div class="overview-controls"><button id="prevOverviewWeeks" class="ghost" type="button">← 2 tuần trước</button><button id="nextOverviewWeeks" class="ghost" type="button">2 tuần sau →</button></div>
       <div id="dailyOverview" class="daily-overview"></div>

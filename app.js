@@ -273,6 +273,20 @@ function normalizeName(name) {
   return name.trim().replace(/\s+/g, " ");
 }
 
+function registrationDayCounts(registrations = state.registrations) {
+  const people = new Map();
+  registrations.forEach((item) => {
+    const name = normalizeName(item.name || "");
+    if (!name) return;
+    const key = name.toLocaleLowerCase("vi");
+    if (!people.has(key)) people.set(key, { name, days: new Set() });
+    eachTouchedDate(item.start, item.end).forEach((day) => people.get(key).days.add(day));
+  });
+  return [...people.values()]
+    .map((person) => ({ name: person.name, days: person.days.size }))
+    .sort((a, b) => b.days - a.days || a.name.localeCompare(b.name, "vi"));
+}
+
 function setStatus(message, type = "") {
   if (!syncStatus) return;
   syncStatus.textContent = message;
@@ -613,6 +627,12 @@ async function deleteDuplicateRegistrations(item) {
 }
 function renderLists() {
   totalRegistered.textContent = String(new Set(registrationsInMonth().map(item => registrationRootId(item.id))).size);
+  const counter = $("#personDayCounts");
+  if (!counter) return;
+  const counts = registrationDayCounts();
+  counter.innerHTML = counts.length
+    ? counts.map((person) => `<span class="person-day-count"><strong>${person.name}</strong><b>${person.days} ngày</b></span>`).join("")
+    : '<span class="person-day-count-empty">Chưa có đăng ký.</span>';
 }
 
 function renderTips() {}
