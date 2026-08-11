@@ -284,7 +284,7 @@ function registrationDayCounts(registrations = state.registrations) {
   });
   return [...people.values()]
     .map((person) => ({ name: person.name, days: person.days.size }))
-    .sort((a, b) => b.days - a.days || a.name.localeCompare(b.name, "vi"));
+    .sort((a, b) => a.name.localeCompare(b.name, "vi", { sensitivity: "base" }));
 }
 
 function setStatus(message, type = "") {
@@ -631,7 +631,7 @@ function renderLists() {
   if (!counter) return;
   const counts = registrationDayCounts();
   counter.innerHTML = counts.length
-    ? counts.map((person) => `<span class="person-day-count"><strong>${person.name}</strong><b>${person.days} ngày</b></span>`).join("")
+    ? `<table class="person-day-table"><thead><tr><th>Họ tên</th><th>Số ngày</th></tr></thead><tbody>${counts.map((person) => `<tr><td>${person.name}</td><td><strong>${person.days} ngày</strong></td></tr>`).join("")}</tbody></table>`
     : '<span class="person-day-count-empty">Chưa có đăng ký.</span>';
 }
 
