@@ -60,18 +60,23 @@ h1 { margin: 0; font-size: clamp(34px, 6vw, 70px); line-height: .95; letter-spac
 .stack { display: grid; gap: 18px; align-content: start; }
 .form-card { display: grid; gap: 14px; }
 h3 { margin: 0 0 14px; }
-.weekdays, .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
-.weekdays span { text-align: center; color: var(--muted); font-weight: 800; padding: 8px; }
+.weekdays, .calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.calendar-card { min-width: 0; overflow: hidden; }
+.weekdays span { min-width: 0; text-align: center; color: var(--muted); font-weight: 800; padding: 8px; }
 .calendar { margin-top: 8px; }
 .day {
+  min-width: 0;
   min-height: 112px;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: #fffdf8;
+  color: var(--ink);
   padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  text-align: left;
+  overflow: hidden;
   cursor: pointer;
 }
 .day.blank { background: transparent; border: 0; cursor: default; }
@@ -80,10 +85,10 @@ h3 { margin: 0 0 14px; }
 .day.full { background: #ffe7df; }
 .day.good { background: #eaf6ee; }
 .day-number { font-weight: 900; }
-.day-count { margin-top: auto; display: inline-flex; width: fit-content; border-radius: 999px; padding: 5px 9px; background: var(--soft); font-size: 12px; font-weight: 800; }
+.day-count { margin-top: auto; display: inline-flex; width: fit-content; max-width: 100%; border-radius: 999px; padding: 5px 9px; background: var(--soft); color: var(--ink); font-size: 12px; font-weight: 800; }
 .day.full .day-count { background: #f2c5ba; color: var(--bad); }
 .day.good .day-count { background: #cdebd8; color: var(--good); }
-.names { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.names { color: var(--muted); font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
 .inline-form { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
 .hint, .empty { color: var(--muted); margin: 10px 0 0; }
 .summary-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; margin-top: 18px; }
@@ -105,6 +110,9 @@ h3 { margin: 0 0 14px; }
 .badge.warn { background: #fde7c5; color: var(--warn); }
 .badge.bad { background: #f5d0c8; color: var(--bad); }
 
+@media (max-width: 1120px) {
+  .grid-layout { grid-template-columns: 1fr; }
+}
 @media (max-width: 920px) {
   .hero, .grid-layout, .summary-grid { grid-template-columns: 1fr; display: grid; }
   .toolbar { flex-wrap: wrap; }
@@ -167,9 +175,9 @@ h3 { margin: 0 0 14px; }
   .overview-table > div:nth-child(4n-3) { background: var(--soft); font-weight: 900; border-radius: 12px 12px 0 0; margin-top: 10px; }
   .overview-table > div:nth-child(4n) { border-radius: 0 0 12px 12px; }
 }
-.day-top { display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; }
+.day-top { display: flex; justify-content: space-between; gap: 4px 6px; align-items: flex-start; flex-wrap: wrap; min-width: 0; }
 .lunar-date { color: var(--muted); font-size: 11px; font-weight: 800; white-space: nowrap; }
-.lunar-events { color: var(--brand); font-size: 11px; font-weight: 900; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lunar-events { color: var(--brand); font-size: 11px; font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .day.holy-day { border-color: rgba(141, 75, 37, .45); background: #fff6e7; }
 .day.lunar-focus { box-shadow: inset 0 0 0 2px rgba(141, 75, 37, .16); }
 .overview-table small { display: block; color: var(--muted); margin-top: 4px; line-height: 1.35; }
