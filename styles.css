@@ -56,7 +56,7 @@ h1 { margin: 0; font-size: clamp(34px, 6vw, 70px); line-height: .95; letter-spac
 .card { background: rgba(255, 250, 241, .88); border: 1px solid rgba(230, 216, 197, .9); border-radius: 28px; padding: 20px; box-shadow: var(--shadow); backdrop-filter: blur(12px); }
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
 .toolbar h2 { margin: 0; text-align: center; }
-.grid-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; }
+.grid-layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; }
 .stack { display: grid; gap: 18px; align-content: start; }
 .form-card { display: grid; gap: 14px; }
 h3 { margin: 0 0 14px; }
@@ -190,7 +190,9 @@ h3 { margin: 0 0 14px; }
 @media (max-width: 520px) { .time-grid { grid-template-columns: 1fr; } }
 .row-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 .row-actions button { padding: 8px 10px; border-radius: 12px; }
-.date-time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.date-time-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 10px; }
+.date-time-grid > label { min-width: 0; }
+.date-time-grid input[type="date"] { min-width: 0; padding: 12px 10px; }
 @media (max-width: 520px) { .date-time-grid { grid-template-columns: 1fr; } }
 .admin-panel { margin-top: 18px; border-color: rgba(141, 75, 37, .35); }
 .time-with-action { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
@@ -212,15 +214,9 @@ h3 { margin: 0 0 14px; }
 .sync-status { margin: 0; padding: 10px 12px; border-radius: 14px; background: #fffdf8; border: 1px solid var(--line); color: var(--muted); font-weight: 700; line-height: 1.4; }
 .sync-status.good, .hint.good { color: var(--good); border-color: rgba(47, 125, 82, .35); }
 .sync-status.bad, .hint.bad { color: var(--bad); border-color: rgba(179, 59, 46, .35); }
-.time-picker { display: grid; grid-template-columns: 1fr 72px 72px; gap: 8px; align-items: center; }
-.time-picker:has(#endTimeInput) { grid-template-columns: 1fr 72px 72px auto; }
-.time-picker select { width: 100%; border: 1px solid var(--line); border-radius: 14px; background: #fffdf8; padding: 12px 10px; color: var(--ink); font: inherit; font-weight: 800; }
-@media (max-width: 520px) { .time-picker, .time-picker:has(#endTimeInput) { grid-template-columns: 1fr 1fr; } .time-picker input { grid-column: 1 / -1; } }
-.time-picker:has(#endTimeInput) { grid-template-columns: 1fr 72px 72px; }
-.time-picker { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
-.time-picker select { text-align: center; }
+.time-picker { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; align-items: center; min-width: 0; }
+.time-picker select { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: #fffdf8; padding: 12px 6px; color: var(--ink); font: inherit; font-weight: 800; text-align: center; }
 .time-separator { color: var(--ink); font-weight: 900; font-size: 18px; }
-@media (max-width: 520px) { .time-picker, .time-picker:has(#endTimeInput) { grid-template-columns: 1fr auto 1fr; } }
 .week-shell { width: min(760px, calc(100% - 24px)); margin: 0 auto; padding: 18px 0 34px; }
 .week-hero { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
 .week-hero h1 { font-size: clamp(32px, 10vw, 54px); }
